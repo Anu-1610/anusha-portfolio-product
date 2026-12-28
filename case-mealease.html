@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MealEase case study | Anusha Devarakonde</title>
+<meta name="description" content="A weekly meal planner that starts with your pantry.">
+<meta property="og:title" content="MealEase case study | Anusha Devarakonde">
+<meta property="og:description" content="A weekly meal planner that starts with your pantry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232F3A2B'/%3E%3Cpath d='M10 55h22l8-28 14 50 9-22h27' fill='none' stroke='%23A9BC8E' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Anusha Devarakonde portfolio. Shared by every page.
+   Change colours and fonts in the tokens block only.
+   ============================================================ */
+:root{
+  --bg:#FAFAF6; --ink:#1E211D; --soft:#5A5F57; --line:#DEE0D6;
+  --olive:#55612F; --olive-deep:#3F4A24; --sage:#E3E9D8; --sage-2:#EEF0E8;
+  --panel:#2F3A2B; --panel-ink:#F1F4EA; --panel-soft:#C5CFB8; --panel-line:#4A5745; --trace:#A9BC8E;
+  --amber:#7A5A12; --amber-wash:#F3E7CC;
+  --font:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:70rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--font)}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+p{margin:0 0 .9em}
+ul{margin:0 0 .9em;padding-left:1.1em}
+li{margin-bottom:.3em}
+a{color:var(--olive);text-underline-offset:.2em;text-decoration-thickness:.06em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:1rem;top:1rem}
+.soft{color:var(--soft)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.65rem;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:background .15s,color .15s}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-dark:hover{background:var(--olive-deep);color:var(--bg)}
+.btn-sage{background:var(--sage);color:var(--ink)}
+.btn-sage:hover{background:#D3DCC4;color:var(--ink)}
+.btn-text{padding:.8rem .4rem;font-weight:600}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:20;background:rgba(250,250,246,.92);backdrop-filter:blur(8px)}
+.site-head .wrap{display:flex;align-items:center;gap:.5rem 1.75rem;min-height:4rem}
+.brand{font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.site-nav{display:flex;gap:1.6rem}
+.site-nav a{color:var(--soft);text-decoration:none;font-size:.95rem;padding:.4rem 0}
+.site-nav a:hover{color:var(--ink)}
+.site-head .btn{padding:.5rem 1rem;font-size:.9rem}
+@media (max-width:700px){
+  .site-head .wrap{flex-wrap:wrap;padding-top:.6rem;padding-bottom:.5rem}
+  .site-nav{order:3;width:100%;justify-content:space-between;gap:.5rem}
+  .site-nav a{font-size:.9rem}
+  html{scroll-padding-top:6.5rem}
+}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem 3.5rem;padding:2.5rem 0 3.5rem;align-items:stretch}
+.hero-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:1rem 0}
+.pill{display:inline-block;padding:.35rem .9rem;background:var(--sage);color:var(--olive-deep);border-radius:999px;font-size:.875rem;font-weight:600}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);line-height:1.04;letter-spacing:-.03em;margin-top:1.1rem}
+.hero-line{font-size:1.35rem;line-height:1.4;color:var(--soft);max-width:29rem;margin:1.2rem 0 0}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem .85rem;margin-top:2rem}
+.hero-status{margin:1.1rem 0 0;font-size:.9rem;color:var(--soft)}
+
+.journey{background:var(--panel);color:var(--panel-ink);border-radius:1.25rem;padding:2.25rem 2.25rem 2rem;display:flex;flex-direction:column;gap:1.25rem}
+.journey small{display:block;font-size:.875rem;color:var(--panel-soft)}
+.journey b{display:block;font-size:1.6rem;line-height:1.2;margin:.2rem 0;font-weight:600}
+.journey span{color:var(--panel-soft)}
+.journey svg{display:block;width:100%;height:4rem;clip-path:inset(-10% 100% -10% 0);animation:draw 1.8s .3s cubic-bezier(.6,0,.2,1) forwards}
+.journey path{fill:none;stroke:var(--trace);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes draw{to{clip-path:inset(-10% 0 -10% 0)}}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:auto 0 0;padding:1.5rem 0 0;border-top:1px solid var(--panel-line);list-style:none}
+.metrics li{margin:0}
+.metrics strong{display:block;font-size:1.9rem;line-height:1;font-weight:700}
+.metrics span{display:block;margin-top:.4rem;font-size:.8125rem}
+@media (max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);padding:1.5rem 0 2.5rem;gap:2rem}
+  .journey{padding:1.6rem 1.4rem 1.5rem}
+  .journey b{font-size:1.35rem}
+}
+
+/* ---------- sections ---------- */
+.section{padding:3.5rem 0}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1.5rem;margin-bottom:.6rem}
+.section h2{font-size:1.9rem}
+.section-head p{margin:0;color:var(--soft);font-size:.95rem}
+
+/* ---------- featured work rows ---------- */
+.work{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:1rem 1.75rem;align-items:center;padding:1.6rem .75rem;margin:0 -.75rem;position:relative;color:inherit;text-decoration:none;border-radius:.9rem;transition:background .18s}
+.work::before,.work:last-of-type::after{content:"";position:absolute;left:.75rem;right:.75rem;top:0;border-top:1px solid var(--line)}
+.work:last-of-type::after{top:auto;bottom:0}
+.work:hover{background:var(--sage-2);color:inherit}
+.work:hover .thumb{transform:scale(1.04)}
+.thumb{width:7.5rem;height:7.5rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;transition:transform .18s}
+.thumb svg{width:70%;height:auto}
+.t-sage{background:#DDE4D3}.t-sand{background:#EFE9DA}.t-mist{background:#E4E6EA}.t-clay{background:#EDE3D6}
+.work h3{font-size:1.5rem}
+.work h3 .pill{font-size:.75rem;padding:.2rem .6rem;margin-left:.5rem;vertical-align:middle;letter-spacing:0}
+.work p{margin:.35rem 0 0;font-size:1.0625rem}
+.work p.part{font-size:.95rem;color:var(--soft);margin-top:.2rem}
+.work .go{font-weight:600;color:var(--olive);white-space:nowrap;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:.06em}
+@media (max-width:700px){
+  .work{grid-template-columns:4.5rem minmax(0,1fr);align-items:start;gap:.4rem 1rem}
+  .thumb{width:4.5rem;height:4.5rem;border-radius:.75rem}
+  .work h3{font-size:1.25rem}
+  .work p{font-size:1rem}
+  .work .go{grid-column:2}
+}
+
+/* ---------- more projects ---------- */
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.more li{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:.85rem 0;border-top:1px solid var(--line);margin:0}
+.more b{font-weight:600}
+.more span{display:block;color:var(--soft);font-size:.92rem}
+.more a{white-space:nowrap;font-weight:600;font-size:.92rem}
+@media (max-width:700px){.more{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- about ---------- */
+.about{background:var(--sage-2);border-radius:1.25rem;padding:2.5rem}
+.about h2{max-width:30ch}
+.about > p{max-width:40rem;margin-top:1rem;font-size:1.0625rem}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2.5rem;margin:2rem 0 0;padding:0;list-style:none}
+.principles li{margin:0}
+.principles b{display:block;font-weight:600}
+.principles span{color:var(--soft);font-size:.95rem}
+@media (max-width:700px){.about{padding:1.6rem 1.3rem}.principles{grid-template-columns:minmax(0,1fr);gap:1rem}}
+
+/* ---------- experience, toolkit ---------- */
+.rows{list-style:none;padding:0;margin:1rem 0 0}
+.rows li{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.2rem 2rem;padding:1.1rem 0;border-top:1px solid var(--line);margin:0}
+.rows time,.rows .k{color:var(--soft);font-size:.95rem}
+.rows b{font-weight:600}
+.rows span{display:block;color:var(--soft);font-size:.95rem}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2.5rem 4rem}
+.two h2{font-size:1.5rem}
+.rows.tight li{grid-template-columns:6.5rem minmax(0,1fr);padding:.8rem 0}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.rows li,.rows.tight li{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2.5rem 4rem}
+.contact h2{font-size:2.2rem;max-width:14ch}
+.contact-links{list-style:none;padding:0;margin:1.5rem 0}
+.contact-links li{margin:0 0 .6rem}
+.contact-links span{color:var(--soft);font-size:.875rem;display:inline-block;width:5rem}
+form{display:grid;gap:.9rem}
+label{display:grid;gap:.3rem;font-weight:500;font-size:.92rem}
+input,textarea{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:.6rem;padding:.65rem .8rem;width:100%}
+input:focus,textarea:focus{border-color:var(--olive);outline:none;box-shadow:0 0 0 3px var(--sage)}
+textarea{min-height:7rem;resize:vertical}
+.form-status{min-height:1.4rem;margin:0;font-size:.92rem}
+.form-status.ok{color:var(--olive-deep)}
+.form-status.err{color:var(--amber)}
+@media (max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+
+/* larger tap areas for small text links; no visual change */
+.more a,.contact-links a,.back,.pager a,.btn-text{display:inline-block;padding-top:.6rem;padding-bottom:.6rem;margin-top:-.6rem;margin-bottom:-.6rem}
+.btn-text{padding-top:.8rem;padding-bottom:.8rem;margin:0}
+.site-foot{padding:2rem 0 2.5rem;color:var(--soft);font-size:.875rem;border-top:1px solid var(--line);margin-top:2rem}
+
+/* ============================================================
+   CASE STUDY PAGES
+   ============================================================ */
+.case-top{padding:2rem 0 0}
+.back{font-weight:600;font-size:.95rem}
+.cs-head h1{font-size:clamp(1.9rem,4vw,2.9rem);max-width:22ch;margin-top:1.2rem}
+.cs-sub{color:var(--soft);font-size:1.125rem;max-width:42rem;margin:1rem 0 0}
+.cs-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem 2rem;margin:1.75rem 0 0}
+.cs-facts dt{color:var(--soft);font-size:.8125rem}
+.cs-facts dd{margin:.1rem 0 0;font-weight:600}
+.cs-links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.5rem 0 0}
+.cs-links a{padding:.6rem 1rem;background:var(--sage);color:var(--ink);border-radius:.6rem;font-weight:600;text-decoration:none;font-size:.95rem}
+.cs-links a:hover{background:#D3DCC4}
+.cs-note{background:var(--sage-2);border-radius:.75rem;padding:.85rem 1.1rem;color:var(--soft);font-size:.95rem;margin:1.5rem 0 0;max-width:46rem}
+
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2.5rem;background:var(--panel);color:var(--panel-ink);border-radius:1.25rem;padding:2rem 2.25rem;margin:2.25rem 0 0}
+.glance small{display:block;color:var(--panel-soft);font-size:.8125rem;margin-bottom:.35rem}
+.glance p{margin:0;font-size:1.0625rem;line-height:1.4}
+@media (max-width:760px){.glance{grid-template-columns:minmax(0,1fr);padding:1.5rem 1.3rem}}
+
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;padding:0;margin:2rem 0 .5rem;font-size:.875rem;color:var(--soft)}
+.legend li{margin:0}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;line-height:1;padding:.3rem .55rem;border-radius:999px;vertical-align:.1em;margin-right:.35rem;white-space:nowrap}
+.tag-actual{background:var(--sage);color:var(--olive-deep)}
+.tag-proposed{background:var(--amber-wash);color:var(--amber)}
+.tag-case{background:#E9EAE4;color:var(--soft)}
+
+.cs-row{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:.5rem 2.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.cs-row h2{font-size:1.0625rem;letter-spacing:0;padding-top:.15rem}
+.cs-row .body{max-width:44rem;min-width:0}
+.cs-row .body > :last-child{margin-bottom:0}
+@media (max-width:760px){.cs-row{grid-template-columns:minmax(0,1fr);padding:1.25rem 0}}
+.table-scroll{overflow-x:auto;margin:0 0 .9em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:25rem}
+caption{text-align:left;padding-bottom:.5rem;color:var(--soft);font-size:.875rem}
+th,td{text-align:left;padding:.5rem .75rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:.8125rem}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 0 0;border-top:1px solid var(--line);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .journey svg{animation:none;clip-path:none}
+  .work,.thumb,.btn{transition:none}
+  .work:hover .thumb{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Anusha Devarakonde</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="btn btn-sage" href="assets/Anusha_Devarakonde_Resume.pdf" download>Resume</a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="case-top"><a class="back" href="index.html#work">All work</a></div>
+<header class="cs-head">
+        <h1>MealEase: weekly meal planning that starts with your pantry</h1>
+        <p class="cs-sub">A concept I took from problem to working prototype. It sits where my dietetics training meets product work.</p>
+        <dl class="cs-facts">
+          <div><dt>Context</dt><dd>AirTribe fellowship</dd></div>
+          <div><dt>My role</dt><dd>Individual project</dd></div>
+          <div><dt>Output</dt><dd>Concept deck, prototype</dd></div>
+          <div><dt>Tools</dt><dd>Lovable</dd></div>
+        </dl>
+      </header>
+      <p class="cs-links">
+        <a href="assets/MealEase_Case_Study.pdf" target="_blank" rel="noopener">Read the concept deck (PDF)</a>
+        <a href="https://id-preview--f3f78f97-8d30-48a2-ac46-e2c75887954b.lovable.app/" target="_blank" rel="noopener">Open the prototype</a>
+      </p>
+      <p class="cs-note">This is a shorter, prototype-first project. It has no user research data or measured results, and I have not padded it to look like it does.</p>
+<div class="glance"><div><small>Problem</small><p>Deciding what to cook every evening with little time or energy left.</p></div><div><small>My part</small><p>Concept, user flow and a working four-screen prototype.</p></div><div><small>Status</small><p>Prototype only. Not yet tested with users.</p></div></div>
+<ul class="legend">
+  <li><span class="tag tag-actual">Actual</span>Happened at work</li>
+  <li><span class="tag tag-proposed">Proposed</span>A target or plan, not a measured result</li>
+  <li><span class="tag tag-case">Case data</span>From the fellowship case</li>
+</ul>
+<div class="cs-row"><h2>Problem</h2><div class="body">
+        <p>People who cook for themselves on weekdays face the same question every evening with little time or energy left. Manual planning ignores what is already in the kitchen, which leads to food waste and last-minute unhealthy choices.</p>
+      </div></div>
+
+      <div class="cs-row"><h2>Target users</h2><div class="body">
+        <p>Busy working professionals living alone who cook on weekdays but struggle to plan meals.</p>
+      </div></div>
+
+      <div class="cs-row"><h2>Proposed solution</h2><div class="body">
+        <p>A planner that collects constraints first and suggests meals second. The flow runs: time and energy, food preferences, pantry items, weekly plan, shopping list.</p>
+      </div></div>
+
+      <div class="cs-row"><h2>Prioritization and trade-offs</h2><div class="body">
+        <ul>
+          <li><strong>Time and energy, not time alone.</strong> A meal that fits the clock but not the mood does not get cooked.</li>
+          <li><strong>Few preference options.</strong> I limited choices at onboarding to keep it short, at the cost of finer personalisation.</li>
+          <li><strong>Pantry use shown on the meal card.</strong> It makes the decision faster than a separate inventory screen.</li>
+          <li><strong>Left for later:</strong> recipe steps, camera-based pantry detection, grocery delivery, nutrition tracking.</li>
+        </ul>
+      </div></div>
+
+      <div class="cs-row"><h2>Prototype</h2><div class="body">
+        <p>Four screens are built: time and energy capture, pantry input, the weekly plan with cook time and pantry tags, and a shopping list that separates what you have from what you need.</p>
+      </div></div>
+
+      <div class="cs-row"><h2>Success metrics</h2><div class="body">
+        <p>Not defined in this project. If I took it further, the first step would be testing the prototype with five to eight target users before choosing a metric.</p>
+      </div></div>
+
+      <div class="cs-row"><h2>Learnings</h2><div class="body">
+        <ul>
+          <li>Asking for constraints early made the recommendations more relevant.</li>
+          <li>Simplicity beat complex diet rules for this user.</li>
+        </ul>
+      </div></div>
+  <nav class="pager" aria-label="More case studies">
+    <a href="case-crafto.html">Previous: Crafto</a>
+    <a href="case-radar.html">Next: RADAR Tele-ICU</a>
+  </nav>
+</div>
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Anusha Devarakonde, Bengaluru</div></footer>
+</body>
+</html>
